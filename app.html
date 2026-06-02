@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break Master — Putting Game</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --felt:#2f6b3f; --felt-2:#245733; --cream:#f4efe0; --ink:#16271b; --brass:#d9b164; --line:rgba(0,0,0,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    color:var(--cream);
+    min-height:100vh;
+    background:
+      radial-gradient(800px 400px at 80% -10%, rgba(255,255,255,.10), transparent 60%),
+      linear-gradient(180deg,#356041,#21492e);
+    display:flex;flex-direction:column;align-items:center;
+    padding:18px 14px 40px;
+  }
+  a{color:var(--brass);}
+  .top{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;}
+  .top a{text-decoration:none;font-weight:700;font-size:.9rem;border-bottom:2px solid transparent;}
+  .top a:hover{border-bottom-color:var(--brass);}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:1.7rem;letter-spacing:.01em;}
+  h1 .sub{display:block;font-family:system-ui;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-top:2px;}
+  .card{
+    width:100%;max-width:560px;background:var(--cream);color:var(--ink);
+    border:3px solid var(--ink);border-radius:16px;box-shadow:0 16px 0 rgba(0,0,0,.18);
+    padding:14px;
+  }
+  .hud{display:flex;gap:8px;margin-bottom:12px;}
+  .hud .box{flex:1;background:#fffdf7;border:2px solid var(--ink);border-radius:10px;text-align:center;padding:8px 4px;}
+  .hud .box b{display:block;font-family:Georgia,serif;font-size:1.45rem;color:#2f6b3f;line-height:1;}
+  .hud .box span{font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:#5d6b57;}
+  .stage{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--ink);}
+  canvas{display:block;width:100%;touch-action:none;background:#3a7d4c;cursor:crosshair;}
+  .break{
+    position:absolute;top:8px;left:8px;background:rgba(22,39,27,.78);color:var(--cream);
+    font-size:.74rem;font-weight:700;padding:6px 10px;border-radius:8px;letter-spacing:.03em;
+  }
+  .msg{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;
+    background:rgba(22,39,27,.74);color:var(--cream);text-align:center;padding:20px;
+  }
+  .msg h2{font-family:Georgia,serif;font-size:2rem;margin-bottom:6px;}
+  .msg p{margin-bottom:14px;opacity:.92;}
+  .controls{display:flex;gap:10px;margin-top:12px;}
+  button{
+    flex:1;font-weight:700;font-size:.95rem;padding:11px 10px;border-radius:999px;border:2px solid var(--ink);
+    background:var(--ink);color:var(--cream);cursor:pointer;transition:transform .06s ease;
+  }
+  button.ghost{background:transparent;color:var(--ink);}
+  button:hover{transform:translateY(-1px);}
+  button:active{transform:translateY(1px);}
+  .how{max-width:560px;margin-top:14px;font-size:.86rem;line-height:1.55;opacity:.92;text-align:center;}
+  .how b{color:#fff;}
+</style>
+</head>
+<body>
+
+  <div class="top">
+    <a href="scratch.html">&#8592; Back to my golf page</a>
+    <a href="index.html">Portfolio</a>
+  </div>
+
+  <h1>Break Master<span class="sub">Read the green · sink the putt</span></h1>
+
+  <div class="card">
+    <div class="hud">
+      <div class="box"><b id="hStroke">0</b><span>This hole</span></div>
+      <div class="box"><b id="hHoles">0</b><span>Holes sunk</span></div>
+      <div class="box"><b id="hTotal">0</b><span>Total putts</span></div>
+      <div class="box"><b id="hBest">–</b><span>Best hole</span></div>
+    </div>
+
+    <div class="stage">
+      <canvas id="green" width="520" height="560"></canvas>
+      <div class="break" id="breakRead">Reading green…</div>
+      <div class="msg" id="msg">
+        <h2 id="msgTitle">Nice putt!</h2>
+        <p id="msgBody"></p>
+        <button id="nextBtn" style="max-width:220px;">Next green →</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ghost" id="resetBtn">Reset hole</button>
+      <button id="newBtn">New green</button>
+    </div>
+  </div>
+
+  <p class="how">
+    <b>Drag from the ball</b> toward the hole to aim — the further you pull, the harder the putt.
+    Release to roll it. Watch the <b>break arrow</b>: the green slopes, so the ball curves.
+    Get it in the cup in as few strokes as you can.
+  </p>
+
+<script>
+(function(){
+  const cv = document.getElementById('green');
+  const ctx = cv.getContext('2d');
+
+  // Logical (CSS-pixel) dimensions; we scale the backing store for sharpness.
+  let W = 520, H = 560, DPR = 1;
+
+  // Game state
+  let ball, hole, slope, vel, strokes, holes = 0, total = 0, best = null;
+  let aiming = false, aimX = 0, aimY = 0, moving = false, sunk = false, t = 0;
+
+  const FRICTION = 0.978;       // velocity damping per frame
+  const STOP = 0.05;            // speed below which the ball is at rest
+  const MAX_PULL = 150;         // px of drag that maps to max power
+  const POWER = 0.13;           // drag distance -> launch speed
+  const HOLE_R = 13;
+  const BALL_R = 7;
+  const CAPTURE_SPEED = 3.6;    // must be slower than this over the hole to drop
+
+  function resize(){
+    const cssW = Math.min(520, cv.parentElement.clientWidth);
+    const cssH = Math.round(cssW * (560/520));
+    W = cssW; H = cssH; DPR = window.devicePixelRatio || 1;
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    cv.style.height = cssH + 'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+
+  function newHole(keepSameGreen){
+    ball = { x: W/2, y: H - 70 };
+    if(!keepSameGreen){
+      // random hole position in upper half
+      hole = { x: 70 + Math.random()*(W-140), y: 80 + Math.random()*(H*0.45) };
+      // random slope (break): small acceleration vector
+      const ang = Math.random()*Math.PI*2;
+      const mag = 0.018 + Math.random()*0.05;
+      slope = { x: Math.cos(ang)*mag, y: Math.sin(ang)*mag };
+    }
+    vel = { x:0, y:0 };
+    strokes = 0; moving = false; sunk = false; aiming = false; t = 0;
+    document.getElementById('msg').style.display = 'none';
+    updateHUD(); updateBreak();
+  }
+
+  function updateHUD(){
+    document.getElementById('hStroke').textContent = strokes;
+    document.getElementById('hHoles').textContent = holes;
+    document.getElementById('hTotal').textContent = total;
+    document.getElementById('hBest').textContent = best === null ? '–' : best;
+  }
+
+  function updateBreak(){
+    // Describe the slope in plain language
+    const horiz = slope.x > 0.012 ? 'right' : slope.x < -0.012 ? 'left' : '';
+    const vert  = slope.y > 0.012 ? 'toward you' : slope.y < -0.012 ? 'away' : '';
+    const mag = Math.hypot(slope.x, slope.y);
+    const strength = mag > 0.045 ? 'Big' : mag > 0.028 ? 'Moderate' : 'Subtle';
+    let dir = [vert, horiz].filter(Boolean).join(' & ') || 'flat';
+    document.getElementById('breakRead').textContent = `Break: ${strength} — ball drifts ${dir}`;
+  }
+
+  // ---- drawing ----
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // felt with subtle vignette
+    let g = ctx.createRadialGradient(W/2,H*0.4,40, W/2,H*0.4, Math.max(W,H));
+    g.addColorStop(0,'#43915a'); g.addColorStop(1,'#2c6b3f');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+    // mow stripes
+    ctx.globalAlpha = 0.06; ctx.fillStyle = '#ffffff';
+    for(let i=0;i<W;i+=40){ ctx.fillRect(i,0,20,H); }
+    ctx.globalAlpha = 1;
+
+    // slope contour lines (show the break direction)
+    drawContours();
+
+    // hole + flag
+    ctx.beginPath();
+    ctx.fillStyle = '#16271b';
+    ctx.ellipse(hole.x, hole.y, HOLE_R, HOLE_R*0.78, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth=1; ctx.stroke();
+    // flag stick
+    ctx.strokeStyle = '#e9e4d5'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(hole.x, hole.y); ctx.lineTo(hole.x, hole.y-46); ctx.stroke();
+    // flag
+    const wave = Math.sin(t*0.12)*3;
+    ctx.fillStyle = '#d9534f';
+    ctx.beginPath();
+    ctx.moveTo(hole.x, hole.y-46);
+    ctx.lineTo(hole.x+24, hole.y-40+wave);
+    ctx.lineTo(hole.x, hole.y-32);
+    ctx.closePath(); ctx.fill();
+
+    // break arrow near hole
+    drawBreakArrow();
+
+    // aim guide
+    if(aiming){
+      const dx = aimX - ball.x, dy = aimY - ball.y;
+      const dist = Math.min(Math.hypot(dx,dy), MAX_PULL);
+      const ang = Math.atan2(dy,dx);
+      const ex = ball.x + Math.cos(ang)*dist;
+      const ey = ball.y + Math.sin(ang)*dist;
+      // power-colored guide
+      const pwr = dist/MAX_PULL;
+      ctx.strokeStyle = `rgba(${Math.round(217)},${Math.round(177-pwr*90)},${Math.round(100-pwr*60)},0.95)`;
+      ctx.lineWidth = 4; ctx.setLineDash([8,7]);
+      ctx.beginPath(); ctx.moveTo(ball.x,ball.y); ctx.lineTo(ex,ey); ctx.stroke();
+      ctx.setLineDash([]);
+      // power ring
+      ctx.beginPath(); ctx.arc(ball.x,ball.y, 14+pwr*10, 0, Math.PI*2);
+      ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=2; ctx.stroke();
+    }
+
+    // ball
+    if(!sunk || t < 24){
+      const scale = sunk ? Math.max(0, 1 - t/24) : 1;
+      ctx.beginPath(); ctx.fillStyle='rgba(0,0,0,.22)';
+      ctx.ellipse(ball.x+3, ball.y+4, BALL_R*scale, BALL_R*0.7*scale,0,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.fillStyle='#fbfaf5';
+      ctx.arc(ball.x, ball.y, BALL_R*scale, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#d7d2c2'; ctx.lineWidth=1; ctx.stroke();
+    }
+  }
+
+  function drawContours(){
+    // lines perpendicular to slope, giving a "topography" read
+    const ang = Math.atan2(slope.y, slope.x) + Math.PI/2;
+    ctx.save();
+    ctx.translate(hole.x, hole.y);
+    ctx.rotate(ang);
+    ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+    for(let r=-6;r<=6;r++){
+      ctx.beginPath(); ctx.moveTo(r*26, -260); ctx.lineTo(r*26, 260); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBreakArrow(){
+    const mag = Math.hypot(slope.x, slope.y);
+    if(mag < 0.005) return;
+    const ang = Math.atan2(slope.y, slope.x);
+    const len = 22 + mag*260;
+    const ox = hole.x, oy = hole.y - 64;
+    ctx.save();
+    ctx.translate(ox, oy); ctx.rotate(ang);
+    ctx.strokeStyle = '#f4efe0'; ctx.fillStyle='#f4efe0'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-len/2,0); ctx.lineTo(len/2-6,0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(len/2,0); ctx.lineTo(len/2-10,-5); ctx.lineTo(len/2-10,5); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // ---- physics ----
+  function step(){
+    t++;
+    if(moving){
+      ball.x += vel.x; ball.y += vel.y;
+      vel.x += slope.x; vel.y += slope.y;      // green slope curves the putt
+      vel.x *= FRICTION; vel.y *= FRICTION;
+
+      // wall bounces (fringe)
+      if(ball.x < BALL_R){ ball.x=BALL_R; vel.x*=-0.55; }
+      if(ball.x > W-BALL_R){ ball.x=W-BALL_R; vel.x*=-0.55; }
+      if(ball.y < BALL_R){ ball.y=BALL_R; vel.y*=-0.55; }
+      if(ball.y > H-BALL_R){ ball.y=H-BALL_R; vel.y*=-0.55; }
+
+      // hole logic
+      const d = Math.hypot(ball.x-hole.x, ball.y-hole.y);
+      const speed = Math.hypot(vel.x, vel.y);
+      if(d < HOLE_R){
+        if(speed < CAPTURE_SPEED){
+          sink();
+        } else {
+          // lip-out: ball gets deflected and keeps rolling
+          const a = Math.atan2(ball.y-hole.y, ball.x-hole.x);
+          ball.x = hole.x + Math.cos(a)*(HOLE_R+1);
+          ball.y = hole.y + Math.sin(a)*(HOLE_R+1);
+          vel.x *= 0.6; vel.y *= 0.6;
+        }
+      }
+      if(speed < STOP){ vel.x=0; vel.y=0; moving=false; }
+    }
+    draw();
+    if(sunk) { t++; if(t>70){ /* hold message */ } }
+    requestAnimationFrame(step);
+  }
+
+  function sink(){
+    moving=false; sunk=true; t=0;
+    holes++;                       // total putts already counted per stroke
+    if(best===null || strokes<best) best = strokes;
+    updateHUD();
+    const m = document.getElementById('msg');
+    const titles = strokes===1 ? 'In one! 🏌️' : strokes<=2 ? 'Sunk it!' : 'Got there!';
+    document.getElementById('msgTitle').textContent = titles;
+    document.getElementById('msgBody').textContent =
+      strokes===1 ? 'A one-putt — pure read.' : `Holed out in ${strokes} putts.`;
+    setTimeout(()=>{ m.style.display='flex'; }, 650);
+  }
+
+  // ---- input (pointer = mouse + touch) ----
+  function pos(e){
+    const r = cv.getBoundingClientRect();
+    const cx = (e.touches? e.touches[0].clientX : e.clientX) - r.left;
+    const cy = (e.touches? e.touches[0].clientY : e.clientY) - r.top;
+    return { x: cx*(W/r.width), y: cy*(H/r.height) };
+  }
+  cv.addEventListener('pointerdown', e=>{
+    if(moving || sunk) return;
+    aiming = true; const p = pos(e); aimX=p.x; aimY=p.y;
+  });
+  cv.addEventListener('pointermove', e=>{
+    if(!aiming) return; const p = pos(e); aimX=p.x; aimY=p.y;
+  });
+  function release(){
+    if(!aiming) return; aiming=false;
+    const dx = aimX-ball.x, dy=aimY-ball.y;
+    const dist = Math.min(Math.hypot(dx,dy), MAX_PULL);
+    if(dist < 6) return;               // tiny taps don't count as a stroke
+    const ang = Math.atan2(dy,dx);
+    vel.x = Math.cos(ang)*dist*POWER;
+    vel.y = Math.sin(ang)*dist*POWER;
+    moving = true; strokes++; total++; updateHUD();
+  }
+  cv.addEventListener('pointerup', release);
+  cv.addEventListener('pointerleave', release);
+
+  document.getElementById('resetBtn').onclick = ()=> newHole(true);
+  document.getElementById('newBtn').onclick   = ()=> newHole(false);
+  document.getElementById('nextBtn').onclick  = ()=> newHole(false);
+
+  window.addEventListener('resize', ()=>{
+    resize();
+    // keep everything on the green after a size change
+    ball.x = Math.min(Math.max(ball.x, BALL_R), W-BALL_R);
+    ball.y = Math.min(Math.max(ball.y, BALL_R), H-BALL_R);
+    hole.x = Math.min(Math.max(hole.x, HOLE_R+4), W-HOLE_R-4);
+    hole.y = Math.min(Math.max(hole.y, HOLE_R+50), H-HOLE_R-4);
+  });
+
+  resize(); newHole(false); requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

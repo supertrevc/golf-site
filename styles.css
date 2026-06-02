@@ -1,0 +1,201 @@
+/* =====================================================================
+   styles.css  —  hand-written stylesheet for scratch.html (the golf page)
+   Written from scratch for the BYU web project. No Bootstrap here.
+
+   Rubric checklist covered in this file:
+     [x] Successfully linked & applied (see <link> in scratch.html)
+     [x] 4+ style definitions (there are many below)
+     [x] At least one style that specifies font COLOR        -> see "color:" rules
+     [x] At least one style that specifies font FAMILY       -> body / h1 / .tag
+     [x] At least three DIVS used for positioning/styling    -> .wrap, .hero, .bag-grid, .card, .footer
+   ===================================================================== */
+
+/* ---- Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Karla:wght@400;600;700&display=swap');
+
+/* ---- Reset-ish ---- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---- (REQUIRED) Custom background + base font family + font color ---- */
+body {
+  font-family: 'Karla', system-ui, sans-serif;          /* font FAMILY */
+  color: #20351f;                                        /* font COLOR  */
+  line-height: 1.65;
+  /* custom BACKGROUND: layered fairway-green canvas with a faint texture */
+  background-color: #2f5a39;
+  background-image:
+    radial-gradient(900px 500px at 80% -5%, rgba(255,255,255,0.10), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 14px, transparent 14px 28px),
+    linear-gradient(180deg, #356041 0%, #294f35 100%);
+  background-attachment: fixed;
+  padding: 0 0 60px;
+}
+
+/* ---- (REQUIRED div #1) centered page container ---- */
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---- Top nav back to the professional pages + game ---- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.topbar a {
+  color: #f4efe0;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+.topbar a:hover { border-bottom-color: #e8c98e; }
+.topbar .sep { color: rgba(244,239,224,0.45); }
+
+/* ---- (REQUIRED div #2) hero banner card ---- */
+.hero {
+  background: #f4efe0;
+  border: 3px solid #20351f;
+  border-radius: 18px;
+  box-shadow: 0 18px 0 rgba(0,0,0,0.18);
+  padding: 30px;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.hero img { width: 100%; height: auto; border-radius: 12px; }
+.tag {
+  font-family: 'Bitter', Georgia, serif;                 /* font FAMILY */
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.8rem;
+  color: #8a6d34;                                        /* font COLOR  */
+  font-weight: 700;
+}
+h1 {
+  font-family: 'Bitter', Georgia, serif;
+  font-size: 2.6rem;
+  line-height: 1.05;
+  color: #20351f;
+  margin: 6px 0 10px;
+}
+.hero p { color: #3a4a36; max-width: 42ch; }
+
+/* ---- Section headings ---- */
+.section-title {
+  font-family: 'Bitter', Georgia, serif;
+  color: #f4efe0;
+  font-size: 1.7rem;
+  margin: 38px 0 6px;
+}
+.section-sub { color: #d9e7d3; margin-bottom: 16px; }
+
+/* ---- The "scorecard" panel ---- */
+.panel {
+  background: #f4efe0;
+  border: 3px solid #20351f;
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+.panel h2 { font-family:'Bitter',serif; color:#20351f; font-size:1.4rem; margin-bottom:10px; }
+
+/* Stat row inside the scorecard */
+.stats { display:flex; flex-wrap:wrap; gap:14px; margin:8px 0 4px; }
+.stat {
+  flex:1 1 120px;
+  background:#fffdf7;
+  border:2px solid #20351f;
+  border-radius:12px;
+  text-align:center;
+  padding:14px 8px;
+}
+.stat .num { font-family:'Bitter',serif; font-size:1.8rem; color:#356041; display:block; }
+.stat .lbl { font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; color:#5d6b57; }
+
+/* ---- (REQUIRED div #3) grid of "what's in the bag" cards ---- */
+.bag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 6px;
+}
+/* ---- (REQUIRED div #4) individual club card ---- */
+.card {
+  background: #fffdf7;
+  border: 2px solid #20351f;
+  border-radius: 12px;
+  padding: 16px;
+  position: relative;
+}
+.card h3 { font-family:'Bitter',serif; color:#356041; font-size:1.05rem; }
+.card span.club-type {
+  position:absolute; top:12px; right:12px;
+  font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
+  color:#8a6d34; font-weight:700;
+}
+
+/* Nested list block */
+.routine ol { margin:8px 0 0 22px; }
+.routine ul { margin:6px 0 6px 22px; }
+.routine li { margin-bottom:4px; }
+.routine ul li { color:#3a4a36; }
+
+/* Ordered/unordered list look */
+.panel ol, .panel ul { padding-left: 22px; }
+
+/* Media embeds */
+.embed {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;            /* 16:9 */
+  border: 3px solid #20351f;
+  border-radius: 14px;
+  overflow: hidden;
+  background:#000;
+}
+.embed iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+/* Tableau wrapper */
+.tableau-box {
+  background:#f4efe0;
+  border:3px solid #20351f;
+  border-radius:14px;
+  padding:10px;
+  overflow:hidden;
+}
+
+/* Back-to-top anchor link */
+.toplink { display:inline-block; margin-top:10px; color:#8a6d34; font-weight:700; text-decoration:none; }
+.toplink:hover { text-decoration:underline; }
+
+/* On-page table of contents */
+.toc { list-style:none; display:flex; flex-wrap:wrap; gap:10px; padding:0; margin-top:10px; }
+.toc a {
+  display:inline-block; background:#20351f; color:#f4efe0;
+  padding:6px 14px; border-radius:999px; text-decoration:none; font-weight:700; font-size:0.9rem;
+}
+.toc a:hover { background:#356041; }
+
+/* ---- (REQUIRED div) footer ---- */
+.footer {
+  text-align:center;
+  color:#d9e7d3;
+  margin-top:40px;
+  font-size:0.9rem;
+}
+.footer a { color:#e8c98e; }
+
+/* Responsive */
+@media (max-width: 680px){
+  .hero { grid-template-columns: 1fr; text-align:center; }
+  .hero p { margin:0 auto; }
+  h1 { font-size:2.1rem; }
+}

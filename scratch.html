@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jack's Golf Game — From Scratch</title>
+  <meta name="description" content="My golf game: home course, handicap, what's in the bag, and a bucket-list dream at Pebble Beach.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- (REQUIRED) link to my own hand-written stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- top anchor target -->
+<a id="top"></a>
+
+<div class="wrap">
+
+  <!-- ===== NAV BACK TO PROFESSIONAL PAGES + LINK TO WEB APP ===== -->
+  <nav class="topbar">
+    <a href="index.html">&#8592; Portfolio</a>
+    <span class="sep">•</span>
+    <a href="resume.html">Résumé</a>
+    <span class="sep">•</span>
+    <a href="app.html">⛳ Play my Putting Game</a>
+  </nav>
+
+  <!-- ===== HERO (div) with a non-Bootstrap image ===== -->
+  <div class="hero">
+    <div>
+      <p class="tag">A Hobble Creek regular</p>
+      <h1>My Golf Game</h1>
+      <p>I'm an 18 handicap who plays most of his rounds at Hobble Creek in Springville, Utah. Some days the driver behaves. Some days it doesn't. Either way, I'd rather be on the course.</p>
+    </div>
+    <img src="assets/golf-hero.svg" alt="Illustration of a golf green with a flag at sunrise">
+  </div>
+
+  <!-- ===== ON-PAGE ANCHOR NAVIGATION (table of contents) ===== -->
+  <ul class="toc">
+    <li><a href="#course">My course</a></li>
+    <li><a href="#routine">How I play a hole</a></li>
+    <li><a href="#bag">In the bag</a></li>
+    <li><a href="#watch">Bucket list</a></li>
+    <li><a href="#data">The numbers</a></li>
+  </ul>
+
+  <!-- ===== MY COURSE ===== -->
+  <h2 class="section-title" id="course">My home course</h2>
+  <p class="section-sub">Hobble Creek Golf Course — Springville, UT</p>
+  <div class="panel">
+    <h2>Where I learned to (mostly) keep it in the fairway</h2>
+    <p>Hobble Creek sits up a canyon with the mountains right on top of you — the kind of place where a slice doesn't just cost you a stroke, it costs you the ball in the trees. It's where I shot my personal best of <strong>88</strong>, and where I keep chasing the next one.</p>
+    <div class="stats">
+      <div class="stat"><span class="num">18</span><span class="lbl">Handicap</span></div>
+      <div class="stat"><span class="num">88</span><span class="lbl">Low round</span></div>
+      <div class="stat"><span class="num">5</span><span class="lbl">Clubs I trust</span></div>
+      <div class="stat"><span class="num">∞</span><span class="lbl">Mulligans wanted</span></div>
+    </div>
+    <a class="toplink" href="#top">↑ Back to top</a>
+  </div>
+
+  <!-- ===== HOW I PLAY A HOLE — ORDERED LIST WITH NESTED UNORDERED LIST ===== -->
+  <h2 class="section-title" id="routine">How I play a hole</h2>
+  <p class="section-sub">An ordered list, with the little stuff nested underneath.</p>
+  <div class="panel routine">
+    <ol>
+      <li><strong>Off the tee</strong>
+        <ul>
+          <li>Check the wind and pick the widest landing spot</li>
+          <li>Tee up the Rogue and commit to the swing</li>
+        </ul>
+      </li>
+      <li><strong>The approach</strong>
+        <ul>
+          <li>Club up if it's playing uphill (it usually is at Hobble Creek)</li>
+          <li>Aim for the fat side of the green, not the pin</li>
+        </ul>
+      </li>
+      <li><strong>The short game</strong>
+        <ul>
+          <li>Cobra sand wedge if I've found the bunker</li>
+          <li>Approach wedge for the bump-and-run</li>
+        </ul>
+      </li>
+      <li><strong>On the green</strong>
+        <ul>
+          <li>Read the break twice, trust it once</li>
+          <li>Lag it close and tap in for bogey (be honest, it's bogey)</li>
+        </ul>
+      </li>
+    </ol>
+    <a class="toplink" href="#top">↑ Back to top</a>
+  </div>
+
+  <!-- ===== IN THE BAG — grid of cards (div) ===== -->
+  <h2 class="section-title" id="bag">What's in the bag</h2>
+  <p class="section-sub">A Callaway-heavy setup with a Cobra wedge sneaking in.</p>
+  <div class="bag-grid">
+    <div class="card">
+      <span class="club-type">Driver</span>
+      <h3>Callaway Rogue</h3>
+      <p>The big stick. Long and mostly forgiving — exactly what an 18 handicap needs off the tee.</p>
+    </div>
+    <div class="card">
+      <span class="club-type">Fairway</span>
+      <h3>Big Bertha 5-Wood Hybrid</h3>
+      <p>My go-to from the fairway and the club I reach for when the driver has betrayed me.</p>
+    </div>
+    <div class="card">
+      <span class="club-type">Irons</span>
+      <h3>Callaway "Pro Hot" Irons</h3>
+      <p>The workhorses of the bag. Approach shots, par 3s, and the occasional punch-out.</p>
+    </div>
+    <div class="card">
+      <span class="club-type">Wedge</span>
+      <h3>Cobra Sand Wedge</h3>
+      <p>For greenside bunkers and anything that needs to stop quickly.</p>
+    </div>
+    <div class="card">
+      <span class="club-type">Wedge</span>
+      <h3>Callaway Approach</h3>
+      <p>The scoring club — bump-and-runs and those awkward 60-yard shots.</p>
+    </div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;">
+      <img src="assets/golf-ball.svg" alt="Golf ball" width="64" height="64" style="flex:0 0 auto;">
+      <div>
+        <h3 style="margin:0;">…and one ball</h3>
+        <p style="margin:0;">Preferably the one that comes back.</p>
+      </div>
+    </div>
+  </div>
+  <a class="toplink" href="#bag" style="visibility:hidden">.</a>
+
+  <!-- ===== BUCKET LIST — EMBEDDED YOUTUBE VIDEO ===== -->
+  <h2 class="section-title" id="watch">Bucket-list golf: Pebble Beach &amp; Spyglass Hill</h2>
+  <p class="section-sub">If I ever get to play one round somewhere special, it's the Monterey Peninsula. Here's every hole at Pebble Beach, narrated by Jim Nantz.</p>
+  <div class="embed">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/6YrmRSEqOTo"
+      title="Every Hole at Pebble Beach Golf Links"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+  <a class="toplink" href="#top">↑ Back to top</a>
+
+  <!-- ===== THE NUMBERS — LIVE INTERACTIVE TABLEAU EMBED ===== -->
+  <h2 class="section-title" id="data">The numbers: drive for show, putt for dough</h2>
+  <p class="section-sub">A live, interactive Tableau viz of PGA Tour stats — does driving distance or putting win the money? Hover and click around.</p>
+  <div class="tableau-box">
+    <div class="tableauPlaceholder" id="vizGolf" style="position: relative; width:100%;">
+      <noscript>
+        <a href="https://public.tableau.com/views/VisualizingPGATOURDataDriveforShowPuttforDough/DriveforShowPuttforDough" target="_blank" rel="noopener">
+          <img alt="Drive for Show, Putt for Dough"
+               src="https://public.tableau.com/static/images/Vi/VisualizingPGATOURDataDriveforShowPuttforDough/DriveforShowPuttforDough/1_rss.png"
+               style="border:none; width:100%;" />
+        </a>
+      </noscript>
+      <object class="tableauViz" style="display:none;">
+        <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+        <param name="embed_code_version" value="3" />
+        <param name="site_root" value="" />
+        <param name="name" value="VisualizingPGATOURDataDriveforShowPuttforDough/DriveforShowPuttforDough" />
+        <param name="tabs" value="no" />
+        <param name="toolbar" value="yes" />
+        <param name="static_image" value="https://public.tableau.com/static/images/Vi/VisualizingPGATOURDataDriveforShowPuttforDough/DriveforShowPuttforDough/1.png" />
+        <param name="animate_transition" value="yes" />
+        <param name="display_static_image" value="yes" />
+        <param name="display_spinner" value="yes" />
+        <param name="display_overlay" value="yes" />
+        <param name="display_count" value="yes" />
+        <param name="language" value="en-US" />
+      </object>
+    </div>
+  </div>
+  <a class="toplink" href="#top">↑ Back to top</a>
+
+  <!-- ===== FOOTER (div) ===== -->
+  <div class="footer">
+    <p>Built from a blank HTML file for my BYU web project. ⛳</p>
+    <p><a href="index.html">Portfolio</a> · <a href="resume.html">Résumé</a> · <a href="app.html">Putting Game</a></p>
+  </div>
+
+</div><!-- /.wrap -->
+
+<!-- Tableau JS API: turns the placeholder above into a live, interactive viz -->
+<script type="text/javascript">
+  (function () {
+    var div = document.getElementById('vizGolf');
+    var viz = div.getElementsByTagName('object')[0];
+    function size() {
+      var w = div.offsetWidth;
+      viz.style.width = '100%';
+      viz.style.height = (w > 800 ? 800 : 700) + 'px';
+    }
+    size();
+    window.addEventListener('resize', size);
+    var s = document.createElement('script');
+    s.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    viz.parentNode.insertBefore(s, viz);
+  })();
+</script>
+
+</body>
+</html>

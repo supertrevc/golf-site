@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Illustration of a golf course green with a flag at sunrise">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe3ec"/>
+      <stop offset="0.55" stop-color="#eaf1e6"/>
+      <stop offset="1" stop-color="#f3f6ec"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f8f5a"/>
+      <stop offset="1" stop-color="#3f6f3c"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa76a"/>
+      <stop offset="1" stop-color="#5b8a4f"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9bc07e"/>
+      <stop offset="1" stop-color="#7aa861"/>
+    </linearGradient>
+    <radialGradient id="green" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#aacf86"/>
+      <stop offset="1" stop-color="#7fb061"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <circle cx="935" cy="120" r="62" fill="#f6e7b8" opacity="0.9"/>
+  <circle cx="935" cy="120" r="92" fill="#f6e7b8" opacity="0.25"/>
+
+  <!-- distant hills -->
+  <path d="M0 300 Q220 235 470 285 T960 270 T1200 295 V520 H0 Z" fill="url(#g1)"/>
+  <path d="M0 350 Q300 285 620 330 T1200 335 V520 H0 Z" fill="url(#g2)"/>
+  <path d="M0 410 Q360 350 760 400 T1200 405 V520 H0 Z" fill="url(#g3)"/>
+
+  <!-- putting green -->
+  <ellipse cx="430" cy="455" rx="300" ry="70" fill="url(#green)"/>
+  <ellipse cx="430" cy="455" rx="300" ry="70" fill="none" stroke="#6c9a52" stroke-width="3" opacity="0.5"/>
+
+  <!-- hole + flag -->
+  <ellipse cx="360" cy="452" rx="15" ry="6" fill="#22351f"/>
+  <rect x="357" y="300" width="5" height="152" rx="2" fill="#3a3a3a"/>
+  <path d="M362 304 L452 322 L362 344 Z" fill="#c4543b"/>
+  <path d="M362 304 L452 322 L362 344 Z" fill="none" stroke="#9c3c28" stroke-width="2"/>
+
+  <!-- golf ball with shadow -->
+  <ellipse cx="540" cy="470" rx="26" ry="8" fill="#2c4a2a" opacity="0.35"/>
+  <circle cx="540" cy="446" r="22" fill="#f8f6ef" stroke="#d7d2c2" stroke-width="1.5"/>
+  <g fill="#cfd6cc">
+    <circle cx="534" cy="440" r="1.8"/><circle cx="544" cy="439" r="1.8"/>
+    <circle cx="538" cy="448" r="1.8"/><circle cx="548" cy="447" r="1.8"/>
+    <circle cx="531" cy="449" r="1.8"/>
+  </g>
+
+  <!-- a couple of trees -->
+  <g>
+    <rect x="118" y="330" width="10" height="46" fill="#6b4f33"/>
+    <circle cx="123" cy="318" r="34" fill="#4f7a45"/>
+    <circle cx="100" cy="330" r="24" fill="#5a8a4e"/>
+    <circle cx="146" cy="330" r="24" fill="#446e3c"/>
+  </g>
+  <g>
+    <rect x="1030" y="345" width="9" height="40" fill="#6b4f33"/>
+    <circle cx="1034" cy="334" r="28" fill="#557f4a"/>
+    <circle cx="1015" cy="345" r="20" fill="#456e3c"/>
+  </g>
+</svg>

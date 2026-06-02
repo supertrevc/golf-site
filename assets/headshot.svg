@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="JL monogram">
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c3327"/>
+      <stop offset="1" stop-color="#2f5440"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="148" fill="url(#m)"/>
+  <circle cx="150" cy="150" r="132" fill="none" stroke="#b08d57" stroke-width="2" opacity="0.7"/>
+  <text x="150" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="120" font-weight="700"
+        fill="#f6f3ec" text-anchor="middle" dominant-baseline="central" letter-spacing="2">JL</text>
+</svg>

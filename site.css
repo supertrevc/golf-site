@@ -1,0 +1,133 @@
+/* ============================================================
+   site.css — styling for the professional (Bootstrap) pages
+   Used by: index.html, resume.html
+   (The from-scratch golf page uses its own styles.css)
+   ============================================================ */
+
+:root{
+  --ink:#14241c;
+  --ink-soft:#3a4d43;
+  --paper:#f6f3ec;
+  --paper-2:#efeadd;
+  --accent:#b08d57;     /* brass */
+  --accent-dk:#8f6f3f;
+  --sage:#5f7a6b;
+  --line:rgba(20,36,28,.14);
+  --card:#fffdf8;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Hanken Grotesk", system-ui, sans-serif;
+  font-size:1.02rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4,.display-font{
+  font-family:"Fraunces", Georgia, serif;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+}
+
+a{ color:var(--accent-dk); text-decoration-thickness:1px; text-underline-offset:3px; }
+a:hover{ color:var(--ink); }
+
+/* ---------- Navbar ---------- */
+.navbar{
+  background:rgba(246,243,236,.88)!important;
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.navbar .navbar-brand{
+  font-family:"Fraunces", serif;
+  font-weight:600;
+  font-size:1.25rem;
+  color:var(--ink);
+  display:flex; align-items:center; gap:.55rem;
+}
+.brand-dot{
+  width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff 0 30%, #e7e2d3 31% 100%);
+  border:1.5px solid var(--ink); display:inline-block;
+}
+.navbar .nav-link{ color:var(--ink-soft); font-weight:600; }
+.navbar .nav-link:hover,.navbar .nav-link.active{ color:var(--ink); }
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(1200px 420px at 78% -10%, rgba(176,141,87,.18), transparent 60%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+  border-bottom:1px solid var(--line);
+}
+.eyebrow{
+  text-transform:uppercase; letter-spacing:.22em; font-size:.78rem;
+  font-weight:700; color:var(--accent-dk);
+}
+.hero h1{ font-size:clamp(2.4rem,5vw,4rem); line-height:1.02; }
+.hero .lead{ color:var(--ink-soft); max-width:46ch; }
+.avatar-ring{
+  width:230px;height:230px;border-radius:50%;
+  box-shadow:0 18px 50px rgba(20,36,28,.22);
+  border:4px solid var(--card);
+}
+
+/* ---------- Buttons ---------- */
+.btn-ink{ background:var(--ink); color:var(--paper); border:1px solid var(--ink); font-weight:600; border-radius:999px; padding:.6rem 1.4rem; }
+.btn-ink:hover{ background:#0d1812; color:#fff; }
+.btn-ghost{ background:transparent; color:var(--ink); border:1px solid var(--ink); font-weight:600; border-radius:999px; padding:.6rem 1.4rem; }
+.btn-ghost:hover{ background:var(--ink); color:var(--paper); }
+
+/* ---------- Cards / sections ---------- */
+.section{ padding:5rem 0; }
+.kicker{ text-transform:uppercase; letter-spacing:.2em; font-size:.78rem; font-weight:700; color:var(--sage); }
+.card-soft{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:1.6rem;
+  height:100%;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card-soft:hover{ transform:translateY(-4px); box-shadow:0 16px 40px rgba(20,36,28,.10); }
+.card-soft .ic{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--paper-2); color:var(--accent-dk); font-size:1.3rem; margin-bottom:.9rem;
+}
+
+/* ---------- Résumé ---------- */
+.resume-head{ border-bottom:3px solid var(--ink); }
+.resume-section-title{
+  font-size:.85rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--accent-dk); font-weight:700; font-family:"Hanken Grotesk",sans-serif;
+  border-bottom:1px solid var(--line); padding-bottom:.4rem; margin-bottom:1rem;
+}
+.entry{ margin-bottom:1.4rem; }
+.entry .role{ font-weight:700; }
+.entry .org{ color:var(--sage); font-weight:600; }
+.entry .when{ color:var(--ink-soft); font-size:.9rem; white-space:nowrap; }
+.entry ul{ margin:.4rem 0 0; padding-left:1.1rem; }
+.entry ul li{ margin-bottom:.25rem; }
+.pill{
+  display:inline-block; background:var(--paper-2); border:1px solid var(--line);
+  border-radius:999px; padding:.3rem .85rem; font-size:.88rem; font-weight:600; margin:.2rem .25rem 0 0;
+}
+.print-hint{ font-size:.85rem; color:var(--ink-soft); }
+
+/* ---------- Footer ---------- */
+.site-footer{
+  background:var(--ink); color:#d9e0d6; padding:2.4rem 0; margin-top:3rem;
+  border-top:4px solid var(--accent);
+}
+.site-footer a{ color:#e8c98e; }
+
+@media print{
+  .navbar,.site-footer,.no-print{ display:none!important; }
+  body{ background:#fff; }
+}
